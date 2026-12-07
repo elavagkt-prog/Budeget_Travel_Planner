@@ -10,14 +10,38 @@ export const getTrips = async (req, res) => {
     }
 };
 
-export const addTrip = async (req, res) => {
+
+export const addTrip = async (req, res, next) => {
     try {
-        const trip = await Trip.create(req.body);
-        res.status(201).json({ success: true, message: "Trip created successfully", trip });
+        const allowedFields = [
+            "title",
+            "destination",
+            "startDate",
+            "endDate",
+            "totalBudget",
+            "stops"
+        ];
+
+        const tripData = {};
+
+        allowedFields.forEach((field) => {
+            if (req.body[field] !== undefined) {
+                tripData[field] = req.body[field];
+            }
+        });
+
+        const trip = await Trip.create(tripData);
+
+        res.status(201).json({
+            success: true,
+            message: "Trip created successfully",
+            trip
+        });
     } catch (error) {
-        res.status(400).json({ success: false, message: error.message });
+        next(error);
     }
 };
+
 
 export const getTripById = async (req, res) => {
     try {
@@ -32,20 +56,66 @@ export const getTripById = async (req, res) => {
     }
 };
 
-export const updateTrip = async (req, res) => {
+
+export const updateTrip = async (req, res, next) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
-            return res.status(400).json({ success: false, message: "Invalid trip ID" });
+            return res.status(400).json({
+                success: false,
+                message: "Invalid trip ID"
+            });
         }
-        const trip = await Trip.findByIdAndUpdate(req.params.id, req.body, {
-            new: true, runValidators: true
+
+        const allowedFields = [
+            "title",
+            "destination",
+            "startDate",
+            "endDate",
+            "totalBudget",
+            "stops"
+        ];
+
+        const updateData = {};
+
+        allowedFields.forEach((field) => {
+            if (req.body[field] !== undefined) {
+                updateData[field] = req.body[field];
+            }
         });
-        if (!trip) return res.status(404).json({ success: false, message: "Trip not found" });
-        res.status(200).json({ success: true, message: "Trip updated successfully", trip });
+
+        if (Object.keys(updateData).length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "No valid fields provided for update"
+            });
+        }
+
+        const trip = await Trip.findByIdAndUpdate(
+            req.params.id,
+            updateData,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!trip) {
+            return res.status(404).json({
+                success: false,
+                message: "Trip not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Trip updated successfully",
+            trip
+        });
     } catch (error) {
-        res.status(400).json({ success: false, message: error.message });
+        next(error);
     }
 };
+
 
 export const deleteTrip = async (req, res) => {
     try {

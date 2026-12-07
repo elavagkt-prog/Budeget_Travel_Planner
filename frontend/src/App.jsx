@@ -1,22 +1,107 @@
-import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
-import CreateTrip from "./pages/CreateTrip.jsx";
-import TripDetails from "./pages/TripDetails.jsx";
-import Weather from "./pages/Weather.jsx";
 
-const App = () => (
-    <div className="min-h-screen bg-[#f6f9f8]">
-        <Navbar />
-        <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/create" element={<CreateTrip />} />
-            <Route path="/trips/:id" element={<TripDetails />} />
-            <Route path="/weather" element={<Weather />} />
-            <Route path="*" element={<main className="p-10 text-center"><h1 className="text-2xl font-bold">Page not found</h1><a className="mt-3 inline-block text-teal-700 underline" href="/">Go to dashboard</a></main>} />
-        </Routes>
-        <footer className="mt-12 border-t bg-white px-5 py-6 text-center text-sm text-slate-500">© {new Date().getFullYear()} TripWise · Plan better, travel smarter.</footer>
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import WorkspaceLayout from "./components/WorkspaceLayout";
+
+import Tasks from "./pages/Tasks";
+import Dashboard from "./pages/Dashboard";
+import CreateTrip from "./pages/CreateTrip";
+import TripDetails from "./pages/TripDetails";
+import Weather from "./pages/Weather";
+import Expenses from "./pages/Expenses";
+import Users from "./pages/Users";
+
+import Register from "./pages/Register";
+import Login from "./pages/Login";
+
+function NotFound() {
+  return (
+    <div className="py-16 text-center">
+      <h1 className="text-3xl font-bold text-gray-800">
+        404 - Page Not Found
+      </h1>
+      <p className="mt-2 text-gray-500">
+        The page you are looking for does not exist.
+      </p>
     </div>
-);
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      {/* Authentication Pages - Without Workspace Layout */}
+      <Route path="/" element={<Navigate to="/register" replace />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
+
+      {/* Main Application Pages */}
+      <Route
+        path="/dashboard"
+        element={
+          <WorkspaceLayout>
+            <Dashboard />
+          </WorkspaceLayout>
+        }
+      />
+
+      <Route
+        path="/create"
+        element={
+          <WorkspaceLayout>
+            <CreateTrip />
+          </WorkspaceLayout>
+        }
+      />
+
+      <Route
+        path="/trips/:id"
+        element={
+          <WorkspaceLayout>
+            <TripDetails />
+          </WorkspaceLayout>
+        }
+      />
+
+      <Route
+        path="/weather"
+        element={
+          <WorkspaceLayout>
+            <Weather />
+          </WorkspaceLayout>
+        }
+      />
+
+      <Route
+        path="/users"
+        element={
+          <WorkspaceLayout>
+            <Users />
+          </WorkspaceLayout>
+        }
+      />
+
+      <Route
+        path="/tasks"
+        element={
+          <WorkspaceLayout>
+            <Tasks />
+          </WorkspaceLayout>
+        }
+      />
+
+      <Route
+        path="/expenses"
+        element={
+          <WorkspaceLayout>
+            <Expenses />
+          </WorkspaceLayout>
+        }
+      />
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
 
 export default App;
