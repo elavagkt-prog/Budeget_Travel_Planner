@@ -1,0 +1,40 @@
+import mongoose from "mongoose";
+
+const stopSchema = new mongoose.Schema({
+    day: { type: Number, required: true, min: 1 },
+    date: { type: Date, required: true },
+    place: { type: String, required: true, trim: true },
+    travelMode: {
+        type: String,
+        enum: ["Walking", "Bus", "Train", "Car", "Flight", "Bike"],
+        required: true
+    },
+    lodgingCost: { type: Number, default: 0, min: 0 },
+    transportCost: { type: Number, default: 0, min: 0 },
+    foodCost: { type: Number, default: 0, min: 0 },
+    notes: { type: String, trim: true, default: "" }
+}, { timestamps: true });
+
+const tripSchema = new mongoose.Schema({
+    title: { type: String, required: true, trim: true },
+    destination: { type: String, required: true, trim: true },
+    startDate: { type: Date, required: true },
+    endDate: { type: Date, required: true },
+    totalBudget: { type: Number, required: true, min: 0 },
+    stops: { type: [stopSchema], default: [] }
+}, { timestamps: true });
+
+tripSchema.virtual("totalSpent").get(function () {
+    return this.stops.reduce((sum, stop) =>
+        sum + stop.lodgingCost + stop.transportCost + stop.foodCost, 0);
+});
+
+tripSchema.virtual("remainingBudget").get(function () {
+    return this.totalBudget - this.totalSpent;
+});
+
+tripSchema.set("toJSON", { virtuals: true });
+tripSchema.set("toObject", { virtuals: true });
+
+const Trip = mongoose.model("Trip", tripSchema);
+export default Trip;
