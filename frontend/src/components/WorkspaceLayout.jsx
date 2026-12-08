@@ -16,9 +16,11 @@ function WorkspaceLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-gray-50">
+
       <Navbar onMenuClick={openSidebar} />
 
       <div className="flex">
+
         <Sidebar
           isOpen={sidebarOpen}
           onClose={closeSidebar}
@@ -27,7 +29,9 @@ function WorkspaceLayout({ children }) {
         <main className="min-w-0 flex-1 p-4 sm:p-6">
           {children}
         </main>
+
       </div>
+
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import WorkspaceLayout from "./components/WorkspaceLayout";
 
+import Chatbot from "./pages/Chatbot.jsx";
 import Tasks from "./pages/Tasks";
 import Dashboard from "./pages/Dashboard";
 import CreateTrip from "./pages/CreateTrip";
@@ -20,6 +21,7 @@ function NotFound() {
       <h1 className="text-3xl font-bold text-gray-800">
         404 - Page Not Found
       </h1>
+
       <p className="mt-2 text-gray-500">
         The page you are looking for does not exist.
       </p>
@@ -30,12 +32,17 @@ function NotFound() {
 function App() {
   return (
     <Routes>
-      {/* Authentication Pages - Without Workspace Layout */}
-      <Route path="/" element={<Navigate to="/register" replace />} />
+      {/* Default page */}
+      <Route
+        path="/"
+        element={<Navigate to="/dashboard" replace />}
+      />
+
+      {/* Authentication pages */}
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
 
-      {/* Main Application Pages */}
+      {/* Dashboard */}
       <Route
         path="/dashboard"
         element={
@@ -45,6 +52,7 @@ function App() {
         }
       />
 
+      {/* Other pages */}
       <Route
         path="/create"
         element={
@@ -99,6 +107,12 @@ function App() {
         }
       />
 
+      <Route
+        path="/ai-assistant"
+        element={<Chatbot />}
+      />
+
+      {/* 404 */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

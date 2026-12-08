@@ -58,6 +58,10 @@ const tripSchema = new mongoose.Schema(
       required: true,
       trim: true
     },
+    imageUrl: {
+      type: String,
+      default: ""
+    },
     startDate: {
       type: Date,
       required: true
@@ -79,7 +83,6 @@ const tripSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// CALCULATE TOTAL SPENT
 tripSchema.virtual("totalSpent").get(function () {
   const stops = Array.isArray(this.stops) ? this.stops : [];
 
@@ -92,12 +95,10 @@ tripSchema.virtual("totalSpent").get(function () {
   }, 0);
 });
 
-// CALCULATE REMAINING BUDGET
 tripSchema.virtual("remainingBudget").get(function () {
   return (Number(this.totalBudget) || 0) - this.totalSpent;
 });
 
-// INCLUDE VIRTUALS IN JSON
 tripSchema.set("toJSON", {
   virtuals: true
 });
