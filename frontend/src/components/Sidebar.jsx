@@ -5,18 +5,19 @@ function Sidebar({ isOpen, onClose }) {
   const location = useLocation();
 
   const menuItems = [
-    { name: "Dashboard", path: "/", icon: "⌂" },
+    { name: "Dashboard", path: "/dashboard", icon: "⌂" },
     { name: "Create Trip", path: "/create", icon: "＋" },
+    { name: "Smart Route Planner", path: "/route-planner", icon: "🗺️" },
     { name: "Weather Guide", path: "/weather", icon: "☀" },
     { name: "Users", path: "/users", icon: "👤" },
     { name: "Tasks", path: "/tasks", icon: "✓" },
-    { name: "Expenses", path: "/expenses", icon: "₹" },
+    { name: "Expenses", path: "/expenses", icon: "₹" }
   ];
 
   const isActive = (path) => {
-    if (path === "/") {
+    if (path === "/dashboard") {
       return (
-        location.pathname === "/" ||
+        location.pathname === "/dashboard" ||
         location.pathname.startsWith("/trips/")
       );
     }
@@ -54,7 +55,10 @@ function Sidebar({ isOpen, onClose }) {
                   : "text-gray-600 hover:bg-gray-100"
               }`}
             >
-              <span className="text-xl">{item.icon}</span>
+              <span className="text-xl">
+                {item.icon}
+              </span>
+
               <span>{item.name}</span>
             </Link>
           ))}
@@ -66,7 +70,7 @@ function Sidebar({ isOpen, onClose }) {
           </h4>
 
           <p className="mt-2 text-sm text-blue-700">
-            Plan your trips and manage your expenses within your budget.
+            Plan your trips, explore routes and manage your expenses within your budget.
           </p>
         </div>
       </aside>

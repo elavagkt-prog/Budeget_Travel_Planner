@@ -687,11 +687,14 @@ function Dashboard() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {trips.map((trip) => (
               <TripCard
-                key={trip._id}
-                trip={trip}
-                expenses={expenses}
-                onDelete={handleDelete}
-              />
+  key={trip._id}
+  trip={trip}
+  onDelete={handleDelete}
+  expenses={expenses.filter(
+    (expense) =>
+      (expense.trip?._id || expense.trip) === trip._id
+  )}
+/>
             ))}
           </div>
         )}

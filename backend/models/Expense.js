@@ -41,6 +41,10 @@ const expenseSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "Trip",
       required: [true, "Trip is required"]
+    },
+    stopId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null
     }
   },
   { timestamps: true }

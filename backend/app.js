@@ -19,13 +19,7 @@ const allowedOrigins = [
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-
-      return callback(new Error("CORS: Origin not allowed"));
-    },
+    origin: process.env.CLIENT_URL,
     credentials: true
   })
 );
@@ -44,6 +38,13 @@ app.use("/api/trips", tripRouter);
 app.use("/api/weather", weatherRouter);
 app.use("/api/expenses", expenseRouter);
 app.use("/api/ai", aiRouter);
+
+app.get("/health",(req,res) => {
+  res.status(200).json({
+    success: true,
+    message: "Backend is running"
+  });
+});
 
 // Handle unknown routes
 app.use((req, res, next) => {

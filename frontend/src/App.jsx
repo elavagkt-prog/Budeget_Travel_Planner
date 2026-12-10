@@ -11,6 +11,7 @@ import TripDetails from "./pages/TripDetails";
 import Weather from "./pages/Weather";
 import Expenses from "./pages/Expenses";
 import Users from "./pages/Users";
+import RoutePlanner from "./pages/RoutePlanner";
 
 import Register from "./pages/Register";
 import Login from "./pages/Login";
@@ -21,7 +22,6 @@ function NotFound() {
       <h1 className="text-3xl font-bold text-gray-800">
         404 - Page Not Found
       </h1>
-
       <p className="mt-2 text-gray-500">
         The page you are looking for does not exist.
       </p>
@@ -32,13 +32,13 @@ function NotFound() {
 function App() {
   return (
     <Routes>
-      {/* Default page */}
+      {/* Default page - Login */}
       <Route
         path="/"
-        element={<Navigate to="/dashboard" replace />}
+        element={<Navigate to="/login" replace />}
       />
 
-      {/* Authentication pages */}
+      {/* Authentication */}
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
 
@@ -52,7 +52,7 @@ function App() {
         }
       />
 
-      {/* Other pages */}
+      {/* Create Trip */}
       <Route
         path="/create"
         element={
@@ -62,6 +62,7 @@ function App() {
         }
       />
 
+      {/* Trip Details */}
       <Route
         path="/trips/:id"
         element={
@@ -71,6 +72,7 @@ function App() {
         }
       />
 
+      {/* Weather */}
       <Route
         path="/weather"
         element={
@@ -80,6 +82,7 @@ function App() {
         }
       />
 
+      {/* Users */}
       <Route
         path="/users"
         element={
@@ -89,6 +92,7 @@ function App() {
         }
       />
 
+      {/* Tasks */}
       <Route
         path="/tasks"
         element={
@@ -98,6 +102,7 @@ function App() {
         }
       />
 
+      {/* Expenses */}
       <Route
         path="/expenses"
         element={
@@ -107,6 +112,17 @@ function App() {
         }
       />
 
+      {/* Smart Route Planner */}
+      <Route
+        path="/route-planner"
+        element={
+          <WorkspaceLayout>
+            <RoutePlanner />
+          </WorkspaceLayout>
+        }
+      />
+
+      {/* AI Assistant */}
       <Route
         path="/ai-assistant"
         element={<Chatbot />}

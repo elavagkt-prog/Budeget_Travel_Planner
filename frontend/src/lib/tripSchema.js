@@ -2,15 +2,22 @@
 import { z } from "zod";
 
 const isValidDate = (value) => {
+  if (typeof value !== "string") {
+    return false;
+  }
+
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
 
-  const date = new Date(value + "T00:00:00");
+  const [year, month, day] = value.split("-").map(Number);
+
+  const date = new Date(Date.UTC(year, month - 1, day));
 
   return (
-    !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
   );
 };
 
@@ -31,12 +38,18 @@ const tripSchema = z
     startDate: z
       .string()
       .min(1, "Start date is required")
-      .refine(isValidDate, "Please enter a valid start date"),
+      .refine(
+        isValidDate,
+        "Please enter a valid start date"
+      ),
 
     endDate: z
       .string()
       .min(1, "End date is required")
-      .refine(isValidDate, "Please enter a valid end date"),
+      .refine(
+        isValidDate,
+        "Please enter a valid end date"
+      ),
 
     totalBudget: z
       .string()

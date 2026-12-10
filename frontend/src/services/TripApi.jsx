@@ -15,8 +15,11 @@ export const addTrip = async (tripData) => {
 
 // POST - Upload trip image
 export const uploadTripImage = async (tripId, imageFile) => {
-  const formData = new FormData();
+  if (!imageFile) {
+    throw new Error("Please select a trip image");
+  }
 
+  const formData = new FormData();
   formData.append("image", imageFile);
 
   const response = await api.post(
@@ -39,7 +42,6 @@ export const updateTrip = async (id, updatedData) => {
     `/api/trips/${id}`,
     updatedData
   );
-
   return response.data;
 };
 
@@ -55,7 +57,6 @@ export const addStop = async (tripId, stopData) => {
     `/api/trips/${tripId}/stops`,
     stopData
   );
-
   return response.data;
 };
 
@@ -64,6 +65,5 @@ export const deleteStop = async (tripId, stopId) => {
   const response = await api.delete(
     `/api/trips/${tripId}/stops/${stopId}`
   );
-
   return response.data;
 };
