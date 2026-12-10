@@ -9,7 +9,7 @@ import {
     MapPin
 } from "lucide-react";
 
-import { askAI } from "../services/AIapi.jsx";
+import { askAI } from "../services/Aiapi.jsx";
 
 const Chatbot = () => {
 
